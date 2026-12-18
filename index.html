@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko">
+<script type="module" crossorigin src="./assets/index-KxpCk2r_.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-Mx8yvi2G.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DriftSynth — 산악 드리프트 × 라이브 신스</title>
+<link rel="icon" href="data:,">
+<script>
+// The static preview serves the project root without compiling TypeScript.
+if (location.port === '8091' && ['/', '/index.html'].includes(location.pathname)) {
+  location.replace('/dist/' + location.search + location.hash)
+}
+</script>
+<style>*{box-sizing:border-box}body{color:#fff;text-shadow:0 2px 4px #101029;background:#171733;margin:0;font:700 15px monospace;overflow:hidden}canvas{width:100%;height:100%;image-rendering:pixelated;z-index:-1;position:absolute;inset:0}header,footer,#dash,#map{justify-content:space-between;align-items:center;display:flex;position:absolute;left:4%;right:4%}header{top:5%}b{letter-spacing:-2px;font:italic 1000 34px Arial}em,strong{color:#ffca56}small{letter-spacing:2px;color:#ffcf67;margin-bottom:4px;font:800 11px Arial;display:block}#clock{font-size:clamp(20px,3vw,38px);font-style:italic}#map{filter:drop-shadow(0 2px 3px #161530);width:15vw;height:32vh;top:21%;left:auto}#dash{text-align:right;justify-content:flex-end;bottom:13%}#speed{letter-spacing:-5px;font:italic 1000 clamp(56px,8vw,100px)/1 Arial}#bar{background:#ffffff45;height:9px;margin:8px 0;transform:skew(-18deg);-webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,#0000 9px 12px);mask:repeating-linear-gradient(90deg,#000 0 9px,#0000 9px 12px)}#fill{background:#ffc252;height:100%}footer{justify-content:center;gap:2vw;font:600 13px Arial;bottom:4%}kbd,button{color:#fff;cursor:pointer;background:#181834bb;border:1px solid #ffffff60;border-radius:4px;padding:4px 7px}aside{background:#11142af5;border-top:3px solid orange;width:320px;max-height:80vh;padding:20px;position:absolute;top:15%;left:3%;overflow:auto}label{margin:12px 0;display:block}input{accent-color:orange;width:100%}#msg{text-align:center;pointer-events:none;width:100%;font-size:32px;position:absolute;top:30%}@media (width<=650px){footer{flex-wrap:wrap;font-size:10px}b{font-size:24px}}html{background:#030617}body{isolation:isolate;width:min(100vw,150vh);height:min(100vh,66.6667vw);margin:auto;position:absolute;inset:0}#machine{background:#070e24bd;border-left:2px solid #ffca56;padding:9px;font-size:12px;position:absolute;bottom:13%;left:4%}#seq{gap:3px;margin-top:7px;display:flex}#seq i{background:linear-gradient(to top,#72cbd1 var(--level),#273249 var(--level));border-bottom:2px solid #586282;width:clamp(5px,1vw,12px);height:23px}#seq i.kick{border-color:#ffca56}#seq i.playing{background:#ffca56}#styleName{color:#a9e8e9;margin-top:6px;font-size:11px;display:block}#record{text-align:right;margin-top:5px;font-size:12px}#msg{white-space:pre-line;font-size:clamp(16px,3vw,30px);line-height:1.6}aside{z-index:2}footer{gap:1vw}#audioPanel{max-height:76%}@media (width<=850px){footer span:nth-child(2),footer span:nth-child(5){display:none}footer{bottom:2%}#machine{font-size:10px}}#song{text-align:left;color:#a9e8e9;background:0 0;border:none;width:100%;padding:0 0 5px;font:700 12px monospace;display:block}#song:hover{color:#fff}#flow{color:#ffe09a;margin-top:4px;font-size:11px}#machine.peak{background:#280e29df;border-color:#ff5269}#machine.peak #flow{color:#ff8794}</style>
+<main id="menu" aria-label="코스 선택">
+ <div class="horizon"></div>
+ <div class="logo"><div class="sun"></div><h1>DRIFT<span>SYNTH</span></h1><div class="tag">GENERATIVE ACID RACING</div></div>
+ <div class="selection">
+  <div class="menuRow"><h2>코스 선택</h2><div class="direction"><button id="down">↘ 다운힐</button><button id="up">↗ 업힐</button></div></div>
+  <div id="cards"></div>
+  <div class="menuRow launch"><div class="hints"><span>← →</span> 코스 선택　 <span>↑ ↓</span> 방향 전환</div><button id="start">주행 시작 <span>ENTER ▶</span></button></div>
+ </div>
+</main>
+<header><div><b>DRIFT<em>SYNTH</em></b><div id="route"></div><div id="course" style="font-size:12px;color:#a9e8e9;margin-top:5px"></div></div><div><small>RUN TIME</small><div id="clock"></div><div id="record"></div></div></header>
+<svg id="map"><polyline id="line" stroke="white" stroke-width="5" stroke-linejoin="round" fill="none"/><circle id="dot" r="10" fill="#ffae32" stroke="white" stroke-width="3"/></svg>
+<div id="dash"><div><span id="speed"></span> KM/H<div id="bar"><div id="fill"></div></div><strong id="angle"></strong></div></div>
+<div id="machine"><button id="song" title="V · 다음 곡과 코스의 출발선으로 이동"></button><strong id="tempo"></strong><div id="seq"></div><span id="styleName"></span><div id="flow"></div></div>
+<footer><span><kbd>↑ ↓</kbd> 가속 · 제동</span><span><kbd>← →</kbd> 조향</span><span><kbd>SPACE</kbd> 드리프트</span><span><kbd>R</kbd> 재시작</span><span><kbd>TAB</kbd> 방향 전환</span><button id="toggle">F1 튜닝</button><button id="audioToggle">F2 신스</button><button id="mute">M 소리 켬</button></footer>
+<aside hidden id="audioPanel"><small>ACID / LIVE MIX</small><div id="knobs"></div><button id="audioReset">Reset</button> <button id="audioClose">닫기</button></aside>
+<div id="msg"></div><button hidden id="back">코스 선택 · H</button><aside hidden id="panel"><small>VEHICLE TUNING</small><div id="controls"></div><button id="reset">Reset</button> <button id="copy">Copy Config</button> <button id="close">닫기</button></aside></html>
